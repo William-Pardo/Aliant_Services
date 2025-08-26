@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aliant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'aliant-coral': '#FF4C4C',
+              'aliant-turquoise': '#1ABC9C',
+              'aliant-blue': {
+                DEFAULT: '#003366', // Azul Medianoche for text & dark cards
+                dark: '#002244'     // Custom dark bg
+              },
+              'aliant-grey': {
+                DEFAULT: '#4A4A4A',   // Gris Antracita for secondary text
+                light: '#F5F5F5'      // Gris Perla for light bg
+              },
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0, transform: 'translateY(10px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              },
+              scaleIn: {
+                '0%': { opacity: 0, transform: 'scale(0.95)' },
+                '100%': { opacity: 1, transform: 'scale(1.00)' },
+              },
+               scaleInTopRight: {
+                '0%': { opacity: 0, transform: 'scale(0.95)' },
+                '100%': { opacity: 1, transform: 'scale(1.00)' },
+              },
+            },
+            animation: {
+              fadeIn: 'fadeIn 0.4s ease-out forwards',
+              scaleIn: 'scaleIn 0.2s ease-out forwards',
+              scaleInTopRight: 'scaleInTopRight 0.15s ease-out forwards',
+            }
+          },
+        },
+      };
+    </script>
+    <script>
+      // Set initial theme based on localStorage
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.12.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.7.1",
+    "firebase-functions": "https://esm.sh/firebase-functions@^6.4.0",
+    "firebase-admin": "https://esm.sh/firebase-admin@^13.4.0",
+    "firebase/": "https://esm.sh/firebase@^12.0.0/",
+    "recharts": "https://esm.sh/recharts@^2.12.7",
+    "recharts/": "https://esm.sh/recharts@^2.12.7/"
+  }
+}
+</script>
+</head>
+  <body class="bg-aliant-grey-light dark:bg-aliant-blue-dark">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
