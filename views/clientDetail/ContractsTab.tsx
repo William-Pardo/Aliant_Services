@@ -8,7 +8,7 @@ import Spinner from '../../components/Spinner';
 import EmptyState from '../../components/EmptyState';
 import { useToast } from '../../context/ToastContext';
 import { getContractsByClientId, addContract, updateContract, deleteContract } from '../../services/contractService';
-import { generateContractContent, contractTemplates } from '../../services/geminiService';
+import { generateContractContentRemote, contractTemplates } from '../../services/geminiService';
 import { PlusIcon, SparklesIcon, DocumentTextIcon, ClipboardDocumentCheckIcon, SignatureIcon, TrashIcon, InformationCircleIcon, GlobeAltIcon, ShareIcon, MagnifyingGlassIcon, DocumentPlusIcon, BoxIcon, PaperAirplaneIcon, WhatsappIcon, CheckIcon } from '../../components/icons/Icons';
 import { useAuth } from '../../context/AuthContext';
 import useOnClickOutside from '../../hooks/useOnClickOutside';
@@ -233,7 +233,7 @@ const ContractsTab: React.FC<{ client: Client }> = ({ client }) => {
     setLoading(true);
     try {
         const price = type === 'Aliant Go' ? 50 : type === 'Aliant Pro' ? 100 : 200;
-        const content = await generateContractContent(client, type, price);
+        const content = await generateContractContentRemote(client, type, price);
         await addContract({
             clientId: client.id,
             serviceType: type,
