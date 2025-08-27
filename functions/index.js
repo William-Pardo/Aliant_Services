@@ -1,6 +1,6 @@
 const functions = require("firebase-functions");
 
-// Usa fetch nativo de Node 18 (Cloud Functions usa Node 18+)
+// Uso: función callable que usa la API de Generative Language de Google
 exports.generateContract = functions.https.onCall(async (data, context) => {
   const apiKey = functions.config().generative?.apikey || process.env.GENERATIVE_API_KEY;
   if (!apiKey) {
@@ -9,7 +9,6 @@ exports.generateContract = functions.https.onCall(async (data, context) => {
 
   const { client = {}, type = 'Personalizado', price = 0, customDescription = '' } = data;
 
-  // Plantillas mínimas (puedes ampliar)
   const templates = {
     "Aliant Go": `Genera un borrador conciso de contrato de prestación de servicios para {clientName} ({clientCompany}). Servicio: Aliant Go. Precio: {price} USD. Incluir alcance de servicios, duración, condiciones de pago, confidencialidad y terminación.`,
     "Aliant Pro": `Genera un borrador de contrato para {clientName} ({clientCompany}). Servicio: Aliant Pro. Precio: {price} USD. Incluir alcance avanzado, entregables, cronograma y propiedad intelectual.`,
@@ -26,8 +25,7 @@ exports.generateContract = functions.https.onCall(async (data, context) => {
 
   const fullPrompt = `Eres un asistente que redacta contratos comerciales en español. Responde con el texto del contrato en secciones: Objeto, Alcance, Precio, Plazos, Pago, Confidencialidad, Terminación.\n\n${prompt}`;
 
-  const model = "text-bison-001"; // modelo compatible con v1beta2
-
+  const model = "text-bison-001";
   const url = `https://generativelanguage.googleapis.com/v1beta2/models/${model}:generateText?key=${apiKey}`;
   const body = {
     prompt: { text: fullPrompt },
@@ -38,7 +36,7 @@ exports.generateContract = functions.https.onCall(async (data, context) => {
   const resp = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify(body)
   });
 
   if (!resp.ok) {
